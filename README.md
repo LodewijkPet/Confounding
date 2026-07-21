@@ -1,0 +1,97 @@
+# Grijs Gebied
+
+Een interactieve onderwijsapp waarin studenten een synthetische cohortstudie zien gebeuren. Het tutorialscenario vergelijkt grijs haar met overlijden binnen tien jaar. Grijs haar heeft zelf geen causaal effect; leeftijd veroorzaakt de ruwe associatie.
+
+Het volledige ontwerp staat in [PLAN.md](./PLAN.md).
+
+## Huidige bouwfase
+
+Fase 5, de eerste verdiepingsmodule, is speelbaar. De complete basisroute bevat:
+
+- voorspelling vóór de studie;
+- interactieve exposuredefinitie met instelbare grijsheidsdrempel;
+- natuurlijke of zichtbare haarkleur;
+- keuzes voor kaalheid en geverfd haar;
+- 1, 5, 10 of 20 jaar follow-up, of geen eindtijd;
+- instelbare leeftijdsgrenzen en exclusiecriteria;
+- aselecte steekproeven van 50–300 personen;
+- meetbudget en apart meet- en adjustmentplan voor acht covariaten;
+- bronpopulatie van 420 personen;
+- protocolafhankelijke zichtbare exclusierondes;
+- reproduceerbare aselecte steekproef;
+- follow-up op dagresolutie;
+- één week per seconde, met 1×, 4× en 16×;
+- lopende deelnemers, eventanimatie en aanklikbare grafstenen;
+- live risk set, events, persoonstijd en incidentiedichtheid;
+- ruwe Kaplan-Meiercurves per haargroep;
+- vooraf gekozen zichtbaarheid van doodsoorzaken;
+- ruwe én modelgestandaardiseerde fixed-horizon risico’s;
+- een volledige populatiefunnel van bronpopulatie tot steekproef;
+- Table 1 met uitsluitend de werkelijk gemeten covariaten;
+- gestandaardiseerde verschillen als signaal voor baseline-imbalance;
+- 95%-betrouwbaarheidsintervallen voor de ruwe risico’s, het risicoverschil en de risicoratio;
+- reproduceerbare bootstrapintervallen voor modelgestandaardiseerde resultaten;
+- duidelijk onderscheiden ruwe Kaplan-Meier- en modelgestandaardiseerde survivalcurves;
+- een waarschuwing wanneer een protocol geen twee vergelijkbare exposuregroepen oplevert;
+- zij-aan-zijvergelijking van twee protocolruns in dezelfde synthetische wereld;
+- expliciete leerdoelen en verwachte speelduur op het startscherm;
+- een centrale Nederlandstalige begrippenlijst;
+- rustige modus, naast automatische ondersteuning van de systeemvoorkeur;
+- toetsenbordbediening voor follow-up en focusbeheer in dialoogvensters;
+- docentmodus met hogere versnelling en een veilige sprong naar het studie-einde;
+- uitklapbare datatabellen bij ruwe en gestandaardiseerde survivalcurves;
+- exposurecodering met kleur, vorm én letter;
+- persoonlijke feedback die reageert op het werkelijk uitgevoerde protocol;
+- Monte Carlo-kalibratie over meerdere reproduceerbare synthetische werelden;
+- afsluitende onthulling van leeftijd als confounder.
+
+Daarnaast staat op `/open-cohort` een zelfstandige route over inclusie over de
+tijd en delayed entry. Studenten kunnen daar:
+
+- gelijktijdige inclusie of een wervingsvenster van 1–3 jaar kiezen;
+- de studie na vijf of acht kalenderjaren laten sluiten;
+- 100 of 200 deelnemers volgen;
+- vooraf kiezen of toekomstige deelnemers onterecht vanaf dag 1 meetellen;
+- kalendertijd of tijd sinds inclusie als analyse-as kiezen;
+- de wachtrij live zien instromen in de werkelijke risk set;
+- correcte en naïeve persoonstijd naast elkaar zien groeien;
+- entry-, event- en administratieve censoringsmarkeringen volgen;
+- correcte delayed-entrycurves vergelijken met een naïeve kalendercurve;
+- de analyse afsluiten met incidentierates en individuele tijdlijnen.
+
+De volgende zelfstandige module kan competing risks uitwerken.
+
+## Lokaal starten
+
+Vereist Node.js 22.13 of nieuwer.
+
+```bash
+npm install
+npm run dev
+```
+
+Open daarna de lokale URL die in de terminal verschijnt.
+
+## Controleren
+
+```bash
+npm test
+```
+
+Dit bouwt de applicatie en voert twintig controles uit op beide routes,
+architectuur, toegankelijkheidsstructuur, sampling, populatiestroom, Table 1,
+onzekerheidsintervallen, standaardisatie, persoonlijke feedback, delayed-entry
+risk sets, person-time, Kaplan-Meier, Monte Carlo-kalibratie en reproduceerbaarheid.
+
+## Belangrijkste bestanden
+
+- `app/ConfoundingGame.tsx`: scènes, interactie, animatie en grafiek;
+- `app/simulation.ts`: seedbare populatie, mortaliteit, sampling, Kaplan-Meier en standaardisatie;
+- `app/OpenCohortGame.tsx`: scènes en interactie van de open-cohortmodule;
+- `app/openCohortSimulation.ts`: entrytijden, kalender-risk sets en open-cohortstatistiek;
+- `app/globals.css`: vormgeving, responsive gedrag en reduced motion;
+- `tests/`: build-, structuur- en statistische controles;
+- `CONTENT_REVIEW.md`: inhoudelijke keuzes, kalibratie en bekende grenzen;
+- `PLAN.md`: het volledige functionele en technische masterplan.
+
+Alle personen en gebeurtenissen zijn synthetisch. De app is geen medisch risicomodel.
