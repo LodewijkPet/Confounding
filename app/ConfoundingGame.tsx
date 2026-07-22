@@ -93,6 +93,11 @@ const GLOSSARY = [
   { term: "Censoring", definition: "Het einde van observatie zonder waargenomen event. Bij vaste follow-up worden overlevenden op de einddatum gecensureerd." },
   { term: "Open cohort", definition: "Een cohort waarin deelnemers op verschillende kalenderdata kunnen instromen in plaats van allemaal op dezelfde startdag." },
   { term: "Delayed entry", definition: "Een deelnemer komt pas na het gekozen tijdsoorsprongspunt onder observatie en telt vóór de eigen entry niet mee in risk set of person-time." },
+  { term: "Competing event", definition: "Een gebeurtenis die voorkomt dat de doeluitkomst later nog kan optreden; overlijden aan een andere oorzaak is daarvan een klassiek voorbeeld." },
+  { term: "Cumulatieve incidentie", definition: "De absolute kans dat een specifieke eerste gebeurtenis vóór een tijdstip optreedt, terwijl andere eventsoorten eveneens kunnen optreden." },
+  { term: "Aalen–Johansen", definition: "Een product-limitmethode die toestands- en cumulatieve-incidentiekansen schat wanneer meerdere eerste eventsoorten met elkaar concurreren." },
+  { term: "Tijdsafhankelijke exposure", definition: "Een blootstelling waarvan de waarde tijdens follow-up kan veranderen; persoonstijd vóór en na een wissel kan daardoor in verschillende exposuregroepen vallen." },
+  { term: "Immortal-time bias", definition: "Vertekening die ontstaat wanneer een deelnemer een toekomstige exposurestatus krijgt voor een eerdere periode die diegene eerst eventvrij moest overleven." },
 ];
 
 function phaseIndex(phase: Phase) {
@@ -343,10 +348,20 @@ function IntroScene({
           <span aria-hidden="true">✦</span> Alle personen en gebeurtenissen zijn
           synthetisch.
         </p>
-        <Link className="module-route-link" href="/open-cohort">
-          <span>Verdiepingsmodule</span>
-          Open cohort: wanneer begint iemands tijd? <b aria-hidden="true">→</b>
-        </Link>
+        <div className="module-route-list" aria-label="Verdiepingsmodules">
+          <Link className="module-route-link" href="/open-cohort">
+            <span>Module 2</span>
+            Open cohort: wanneer begint iemands tijd? <b aria-hidden="true">→</b>
+          </Link>
+          <Link className="module-route-link" href="/competing-risks">
+            <span>Module 3</span>
+            Competing risks: niet elk overlijden is hetzelfde event <b aria-hidden="true">→</b>
+          </Link>
+          <Link className="module-route-link" href="/time-varying-exposure">
+            <span>Module 4</span>
+            Tijdsafhankelijke exposure: een baselinefoto is geen film <b aria-hidden="true">→</b>
+          </Link>
+        </div>
       </section>
 
       <aside className="observation-card" aria-label="De eerste observatie">

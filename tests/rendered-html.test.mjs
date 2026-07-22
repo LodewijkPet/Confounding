@@ -46,6 +46,24 @@ test("server-renders the open-cohort learning route", async () => {
   assert.match(html, /Open cohort/i);
 });
 
+test("server-renders the competing-risks learning route", async () => {
+  const response = await render("/competing-risks");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Niet elk overlijden is hetzelfde event/i);
+  assert.match(html, /competing risks/i);
+  assert.match(html, /cumulatieve incidentie/i);
+});
+
+test("server-renders the time-varying exposure learning route", async () => {
+  const response = await render("/time-varying-exposure");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /Een baselinefoto is geen film/i);
+  assert.match(html, /tijdsafhankelijke exposure/i);
+  assert.match(html, /immortal-time bias/i);
+});
+
 test("keeps simulation, observation and presentation separated", async () => {
   const [simulation, game, layout, packageJson] = await Promise.all([
     readFile(new URL("../app/simulation.ts", import.meta.url), "utf8"),

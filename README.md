@@ -6,7 +6,7 @@ Het volledige ontwerp staat in [PLAN.md](./PLAN.md).
 
 ## Huidige bouwfase
 
-Fase 5, de eerste verdiepingsmodule, is speelbaar. De complete basisroute bevat:
+Fase 6 bevat nu drie speelbare verdiepingsmodules. De complete basisroute bevat:
 
 - voorspelling vóór de studie;
 - interactieve exposuredefinitie met instelbare grijsheidsdrempel;
@@ -59,7 +59,32 @@ tijd en delayed entry. Studenten kunnen daar:
 - correcte delayed-entrycurves vergelijken met een naïeve kalendercurve;
 - de analyse afsluiten met incidentierates en individuele tijdlijnen.
 
-De volgende zelfstandige module kan competing risks uitwerken.
+Op `/competing-risks` staat nu ook een zelfstandige route over meerdere
+wederzijds uitsluitende eerste events. Studenten kunnen daar:
+
+- cardiovasculaire, oncologische, respiratoire of overige sterfte als doelevent kiezen;
+- 5, 10 of 20 jaar follow-up en n = 100 of n = 200 instellen;
+- vooraf kiezen tussen cumulatieve incidentie en `1 − Kaplan-Meier`;
+- target- en competing events live met afzonderlijke vormen volgen;
+- zien dat doelevent, competing events en eventvrij samen 100% vormen;
+- de Aalen–Johansencurve rechtstreeks met de naïeve KM-transformatie vergelijken;
+- alle oorzaaksspecifieke cumulatieve incidenties als cohortbalans bekijken;
+- optioneel ruwe cumulatieve-incidentiecurves per haargroep vergelijken;
+- competing events onderscheiden van gewone administratieve censoring.
+
+Op `/time-varying-exposure` staat een vierde route waarin de exposure tijdens
+follow-up kan veranderen. Studenten kunnen daar:
+
+- een grijsheidsdrempel van 40%, 50% of 60% kiezen;
+- jaarlijkse, tweejaarlijkse of vijfjaarlijkse herhaalmetingen plannen;
+- vooraf kiezen voor time-updated, baseline-fixed of ooit-blootgesteld analyse;
+- natuurlijke vergrijzing en geregistreerde exposurewissels afzonderlijk volgen;
+- persoonstijd live tussen niet-grijs en grijs zien verschuiven;
+- zien hoe een langere meetinterval registratiedelay veroorzaakt;
+- dezelfde events onder alle drie analyseregels vergelijken;
+- een individuele tijdlijn auditen op verkeerd toegewezen persoonstijd;
+- immortal-time bias herkennen als toekomstinformatie die het verleden kleurt;
+- correcte tijdtoewijzing onderscheiden van correctie voor confounding.
 
 ## Lokaal starten
 
@@ -78,10 +103,12 @@ Open daarna de lokale URL die in de terminal verschijnt.
 npm test
 ```
 
-Dit bouwt de applicatie en voert twintig controles uit op beide routes,
+Dit bouwt de applicatie en voert dertig controles uit op alle vier routes,
 architectuur, toegankelijkheidsstructuur, sampling, populatiestroom, Table 1,
 onzekerheidsintervallen, standaardisatie, persoonlijke feedback, delayed-entry
-risk sets, person-time, Kaplan-Meier, Monte Carlo-kalibratie en reproduceerbaarheid.
+risk sets, person-time, Kaplan-Meier, Aalen–Johansen, competing-risksbalansen,
+time-updated exposure, immortal-time-toewijzing, Monte Carlo-kalibratie en
+reproduceerbaarheid.
 
 ## Belangrijkste bestanden
 
@@ -89,6 +116,10 @@ risk sets, person-time, Kaplan-Meier, Monte Carlo-kalibratie en reproduceerbaarh
 - `app/simulation.ts`: seedbare populatie, mortaliteit, sampling, Kaplan-Meier en standaardisatie;
 - `app/OpenCohortGame.tsx`: scènes en interactie van de open-cohortmodule;
 - `app/openCohortSimulation.ts`: entrytijden, kalender-risk sets en open-cohortstatistiek;
+- `app/CompetingRisksGame.tsx`: scènes en visualisaties van de competing-risksmodule;
+- `app/competingRisksSimulation.ts`: cumulatieve incidentie, 1 − KM en oorzaaksspecifieke balansen;
+- `app/TimeVaryingExposureGame.tsx`: scènes, exposurewissels en tijdaudit;
+- `app/timeVaryingExposureSimulation.ts`: herhaalmetingen, exposurestatus en persoonstijd per analyseregel;
 - `app/globals.css`: vormgeving, responsive gedrag en reduced motion;
 - `tests/`: build-, structuur- en statistische controles;
 - `CONTENT_REVIEW.md`: inhoudelijke keuzes, kalibratie en bekende grenzen;

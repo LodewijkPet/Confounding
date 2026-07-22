@@ -1264,7 +1264,7 @@ Wanneer deze verticale ervaring inhoudelijk en visueel klopt, kunnen competing r
 
 ---
 
-## 23. Implementatiestatus — 21 juli 2026
+## 23. Implementatiestatus — 22 juli 2026
 
 De verticale tutorial omvat nu de technische basis, de volledige
 protocolbouwer en de statistische analyse/debrief uit dit plan. De huidige
@@ -1288,13 +1288,30 @@ toetsenbordbediening, toegankelijke grafiektabellen, persoonlijke feedback en
 een geautomatiseerde Monte Carlo-kalibratie. De inhoudelijke keuzes en bekende
 grenzen zijn vastgelegd in `CONTENT_REVIEW.md`.
 
-Fase 6 is gestart met een zelfstandige route op `/open-cohort`. Deze module
+Fase 6 bevat een zelfstandige route op `/open-cohort`. Deze module
 bevat een eigen protocolbouwer, reproduceerbare entrydatums, live instroom,
 kalender-risk sets, entrybegrensde person-time, administratieve censoring,
 correcte en naïeve tijdrekeningen, delayed-entry Kaplan-Meiercurves en een
 nabespreking van kalendertijd versus tijd sinds inclusie. Handberekende kleine
 datasets en de volledige route worden geautomatiseerd getest.
 
-De eerstvolgende zelfstandige uitbreiding is competing risks. Daarna kan
-tijdsafhankelijke exposure volgen, zonder de basisroute of open-cohortles te
-vermengen.
+De tweede zelfstandige Fase 6-route staat op `/competing-risks`. Studenten
+leggen daar het doelevent, de follow-up, steekproefgrootte en estimator vooraf
+vast. De live simulatie onderscheidt target events, competing events en
+administratieve censoring. De analyse zet de correcte cumulatieve incidentie
+volgens Aalen–Johansen naast de naïve `1 − Kaplan-Meier`-transformatie,
+toont de volledige oorzaaksspecifieke kansbalans en kan ruwe curves per
+haargroep tonen. Handberekende kleine datasets en de volledige route worden
+geautomatiseerd getest.
+
+De derde zelfstandige Fase 6-route staat op `/time-varying-exposure`. Daar
+kiezen studenten een grijsheidsdrempel, meetinterval en analyseregel voordat de
+follow-up begint. De live route onderscheidt biologische vergrijzing van de
+eerstvolgende geregistreerde meting en verdeelt persoonstijd volgens het
+vastgelegde protocol. De analyse vergelijkt time-updated, baseline-fixed en
+ooit-blootgesteld op exact dezelfde levenslopen, met een individuele tijdaudit
+die immortal-time bias zichtbaar maakt. Handberekende persoonstijdsdelingen en
+de volledige route worden geautomatiseerd getest.
+
+Daarmee zijn de drie oorspronkelijk voorziene zelfstandige Fase 6-verhalen
+gebouwd zonder de basisles over confounding te vermengen.
