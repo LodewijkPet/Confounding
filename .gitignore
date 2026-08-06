@@ -40,3 +40,8 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# local double-click launcher
+/.grijs-gebied-server.pid
+/.grijs-gebied-server.log
+/.grijs-gebied-server-error.log

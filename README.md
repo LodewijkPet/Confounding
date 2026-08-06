@@ -90,6 +90,18 @@ follow-up kan veranderen. Studenten kunnen daar:
 
 Vereist Node.js 22.13 of nieuwer.
 
+### Dubbelklikken op Windows
+
+1. Dubbelklik op `START Grijs Gebied.cmd` in deze map.
+2. Bij het eerste gebruik worden de benodigde onderdelen automatisch klaargezet.
+3. Zodra de app gereed is, opent de standaardbrowser vanzelf.
+
+Opnieuw dubbelklikken opent de al draaiende app. Gebruik `STOP Grijs Gebied.cmd`
+wanneer de lokale server niet meer nodig is. De gebruiker hoeft hiervoor geen
+terminalcommando's te kennen.
+
+### Handmatig starten
+
 ```bash
 npm install
 npm run dev
