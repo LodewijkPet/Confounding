@@ -75,7 +75,7 @@ test("keeps simulation, observation and presentation separated", async () => {
   assert.match(simulation, /export function generateSourcePopulation/);
   assert.match(simulation, /export function kaplanMeier/);
   const mortalityFunction = simulation.match(
-    /function timeToDeathYears[\s\S]*?\n}\n/,
+    /function timeToDeathYears[\s\S]*?\r?\n}\r?\n/,
   )?.[0];
   assert.ok(mortalityFunction);
   assert.doesNotMatch(mortalityFunction, /grey|hair|group/i);
