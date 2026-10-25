@@ -160,7 +160,7 @@ uit; `package-lock.json` legt de afhankelijkheden vast. `npm test` bouwt de app
 opnieuw en controleert alle vier routes met synthetische data en gemockte
 Worker-bindings. `npm run lint` voert de bestaande broncodecontrole uit.
 Voor een lokale server zonder desktopinteractie kan ook
-`npm run dev -- --host 127.0.0.1 --port <vrije-poort>` worden gebruikt.
+`npm run dev -- --hostname 127.0.0.1 --port <vrije-poort>` worden gebruikt.
 Er zijn voor deze onderwijsroutes geen accounts, API-sleutels, echte deelnemersdata
 of externe database nodig.
 
