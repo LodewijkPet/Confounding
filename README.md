@@ -103,7 +103,7 @@ terminalcommando's te kennen.
 ### Handmatig starten
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -138,3 +138,58 @@ reproduceerbaarheid.
 - `PLAN.md`: het volledige functionele en technische masterplan.
 
 Alle personen en gebeurtenissen zijn synthetisch. De app is geen medisch risicomodel.
+
+## Projectgrens en bronbestanden
+
+Deze repository bevat de zelfstandige onderwijsapp Grijs Gebied met vier routes.
+De bovenliggende Epi-skills-map is een lokale verzamelmap voor afzonderlijke
+projecten. Cursusjaren, andere lessen en presentaties vallen buiten deze repository.
+De bestaande GitHub-repository is publiek; die bestaande zichtbaarheid blijft behouden.
+
+De huidige bron is de code in `app/`, samen met de tests, deze README en
+`CONTENT_REVIEW.md`. `PLAN.md` blijft het doorlopende ontwerpdocument: het bevat
+ook oorspronkelijke voorstellen en eerdere fasestatussen, die geen bewijs zijn
+dat een functie al is geïmplementeerd. Het gedrag van de geteste code en de
+actuele routebeschrijvingen hierboven zijn daarvoor leidend. In deze projectmap
+zijn geen afzonderlijke Word-, PowerPoint- of PDF-bronversies aanwezig.
+
+## Reproduceerbare setup en lokale opslag
+
+Gebruik Node.js 22.13 of nieuwer en npm. Voer vanuit een schone clone `npm ci`
+uit; `package-lock.json` legt de afhankelijkheden vast. `npm test` bouwt de app
+opnieuw en controleert alle vier routes met synthetische data en gemockte
+Worker-bindings. `npm run lint` voert de bestaande broncodecontrole uit.
+Voor een lokale server zonder desktopinteractie kan ook
+`npm run dev -- --host 127.0.0.1 --port <vrije-poort>` worden gebruikt.
+Er zijn voor deze onderwijsroutes geen accounts, API-sleutels, echte deelnemersdata
+of externe database nodig.
+
+`build/sites-vite-plugin.ts` is noodzakelijke broncode en blijft in Git.
+`dist/` wordt door `npm run build` opnieuw gemaakt. `node_modules/`, `.vinext/`,
+`.wrangler/`, eventuele `.next/`-bestanden, launcherlogs en PID-bestanden blijven
+lokaal. De lege databaseschema's en het optionele D1-voorbeeld zijn broncode;
+de onderwijsroutes gebruiken ze niet als gegevensbron. `.openai/hosting.json`
+bevat een bestaande, niet-geheime projectreferentie en uitgeschakelde D1/R2-bindings;
+de build verpakt die configuratie, maar publiceert niets. Lokaal testen vereist
+geen deployment of cloudlogin. Gebruik voor toekomstige integratiecontroles
+uitsluitend synthetische gegevens en mocks of dry-runs.
+
+Bewaar persoonlijke administratie, echte onderzoeksgegevens, credentials,
+mail-/agendaexports en onzekere documentversies lokaal, bijvoorbeeld in `.local/`.
+Lokale controleverslagen en hashmanifesten horen in het genegeerde `local-state/`.
+Oude versies blijven op hun bestaande plek; voor toekomstige archivering is
+`90_Archive/` gereserveerd en genegeerd. Verplaats historisch materiaal pas na
+een actuele, afzonderlijk geverifieerde backup en herstelcontrole. GitHub is
+geen backup van uitgesloten lokale bestanden.
+
+## Selectieve GitHub-controle
+
+Lees `project-policy.json`, de beleidsverwijzing in `AGENTS.md` en de gedeelde
+`_Admin/project-standards/POLICY.md` in de werkruimte. De uploadlijst bestaat uit
+expliciet beoordeelde bestanden. Nieuwe bestanden vereisen inhoudelijke beoordeling
+en een passende beleidswijziging; stage alleen de concrete goedgekeurde paden.
+Voer vóór upload de gedeelde `scripts/project_audit.py audit --root <projectmap>`
+uit vanuit de project-standards-checkout, met `--base <opgehaalde-remote-SHA>`
+voor deze bestaande repository. Controleer de staged inhoud en uitgaande commits,
+voer de projectchecks uit en lees na de push de exacte remote-SHA en zichtbaarheid terug.
+Een opslagupload rondt de externe vakinhoudelijke review of het onderwijs zelf niet af.

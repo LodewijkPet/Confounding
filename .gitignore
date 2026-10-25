@@ -45,3 +45,11 @@ next-env.d.ts
 /.grijs-gebied-server.pid
 /.grijs-gebied-server.log
 /.grijs-gebied-server-error.log
+
+# Project storage policy: keep local records and recoverable history off GitHub.
+/90_Archive/
+/.local/
+/local-state/
+*.tsbuildinfo
+*.pfx
+*.p12
